@@ -1,53 +1,59 @@
-# Simple Web Application
+# Simple Employee Management System
 
-This is a simple web application using [Python Flask](http://flask.pocoo.org/) and [MySQL](https://www.mysql.com/) database. 
-This is used in the demonstration of development of Ansible Playbooks.
-  
-  Below are the steps required to get this working on a base linux system.
-  
-  - Install all required dependencies
-  - Install and Configure Database
-  - Start Database Service
-  - Install and Configure Web Server
-  - Start Web Server
-   
-## 1. Install all required dependencies
-  
-  Python and its dependencies
+A lightweight web-based employee management system built with Python's built-in HTTP server and SQLite database.
 
-    apt-get install -y python python-setuptools python-dev build-essential python-pip python-mysqldb
+## Features
 
-   
-## 2. Install and Configure Database
-    
- Install MySQL database
-    
-    apt-get install -y mysql-server mysql-client
+- 👥 **View Employees** - Display all employees in a table
+- ➕ **Add Employees** - Add new employees with name, position, email, and salary
+- ✏️ **Edit Employees** - Update employee information
+- 🗑️ **Delete Employees** - Remove employees from the system
+- 📱 **Responsive Web Interface** - Clean, modern UI built with HTML/CSS/JavaScript
 
-## 3. Start Database Service
-  - Start the database service
-    
-        service mysql start
+## Requirements
 
-  - Create database and database users
-        
-        # mysql -u <username> -p
-        
-        mysql> CREATE DATABASE employee_db;
-        mysql> GRANT ALL ON *.* to db_user@'%' IDENTIFIED BY 'Passw0rd';
-        mysql> USE employee_db;
-        mysql> CREATE TABLE employees (name VARCHAR(20));
-        
-  - Insert some test data
-        
-        mysql> INSERT INTO employees VALUES ('JOHN');
-    
-## 4. Install and Configure Web Server
+- Python 3.6+
+- No external dependencies (uses only Python standard library)
 
-Install Python Flask dependency
+## Installation
 
-    pip install flask
-    pip install flask-mysql
+1. Clone or download the project
+2. No additional dependencies needed - everything is built-in!
+
+## Running the Application
+
+```bash
+python3 app.py
+```
+
+The application will start on `http://localhost:5000` (or the next available port if 5000 is in use).
+
+### Using a Custom Port
+
+```bash
+python3 app.py 8080
+```
+
+## Database
+
+The application uses SQLite (`employee_db.sqlite`) which is automatically created on first run with sample data:
+- JOHN - Engineer
+- JANE - Manager
+
+## API Endpoints
+
+- `GET /` - Serves the web interface
+- `GET /api/employees` - Get all employees (JSON)
+- `POST /api/employees` - Add new employee
+- `PUT /api/employees/<id>` - Update employee
+- `DELETE /api/employees/<id>` - Delete employee
+
+## Usage
+
+1. Open your browser and navigate to `http://localhost:5000`
+2. Fill in the employee details in the form
+3. Click "Add Employee" to add to the database
+4. Edit or delete employees using the action buttons in the table
 
 - Copy app.py or download it from source repository
 - Configure database credentials and parameters 
